@@ -500,8 +500,8 @@ const homeContent: HomeContent = {
     positioning:
       "Technical support, support operations, escalation management, and AI-enabled internal workflow design.",
     ctas: [
-      { label: "Open resume", href: "/resume", variant: "primary" },
-      { label: "Email / Contact", href: "#contact", variant: "secondary" },
+      { label: "Resume", href: "/resume", variant: "primary" },
+      { label: "Contact", href: "#contact", variant: "secondary" },
     ],
     availability:
       "Remote-first and interview-ready for support ops, technical support, escalation-heavy support, and AI-adjacent operations roles.",
@@ -528,14 +528,61 @@ const homeContent: HomeContent = {
     ],
     scene: {
       label: "Scene 01",
-      title: "Editorial profile frame",
+      title: "Support systems dossier",
       caption:
-        "Cursor-reactive portrait treatment for the first read. The interaction stays decorative; the hiring signal remains explicit in the copy.",
-      poster: "/images/profile/grigorii-portrait.png",
-      posterAlt: "Portrait of Grigorii used as the opening still for the portfolio.",
-      sources: [],
-      duration: 10,
-      pinRange: 2.2,
+        "A studio-white dossier sequence that turns hidden support complexity into a visible operating story.",
+      poster: "/scroll-sequences/dossier/book-poster-start.jpg",
+      posterEnd: "/scroll-sequences/dossier/book-poster-end.jpg",
+      posterAlt:
+        "Studio-white archival dossier sequence showing a closed book opening into an exploded support systems diagnosis.",
+      sources: [
+        {
+          src: "/scroll-sequences/dossier/book-sequence.mp4",
+          type: "video/mp4",
+        },
+        {
+          src: "/scroll-sequences/dossier/book-sequence.webm",
+          type: "video/webm",
+        },
+      ],
+      sequence: {
+        manifest: "/scroll-sequences/dossier/manifest.json",
+        framesDir: "/scroll-sequences/dossier/frames",
+      },
+      stages: [
+        {
+          label: "Closed dossier",
+          start: 0,
+          end: 0.2,
+          copy: "Turning support noise into evidence",
+        },
+        {
+          label: "Opening reveal",
+          start: 0.2,
+          end: 0.4,
+          copy: "Manual routing, payment friction, and unclear ownership start to surface.",
+        },
+        {
+          label: "Exploded diagnosis",
+          start: 0.4,
+          end: 0.6,
+          copy: "Under pressure, broken handoffs and hidden operational debt become visible.",
+        },
+        {
+          label: "Ordered intervention",
+          start: 0.6,
+          end: 0.8,
+          copy: "I redesign routing, ownership, and support flows into a clearer operating system.",
+        },
+        {
+          label: "Resolved state",
+          start: 0.8,
+          end: 1,
+          copy: "The result is calmer operations, clearer decisions, and a more stable customer experience.",
+        },
+      ],
+      duration: 12.166667,
+      pinRange: 2.6,
       mobileBehavior: "poster",
       reducedMotionFallback: "poster",
     },

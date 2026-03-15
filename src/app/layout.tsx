@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Manrope, Public_Sans } from "next/font/google";
+import Script from "next/script";
 
-import { SkipLink } from "@/components/portfolio/skip-link";
 import { SmoothScrollProvider } from "@/components/portfolio/smooth-scroll-provider";
-import { ThemeProvider, themeScript } from "@/components/portfolio/theme-provider";
+import {
+  ThemeProvider,
+  themeScript,
+} from "@/components/portfolio/theme-provider";
 import { brandPalette } from "@/content/brand";
 import { siteContent } from "@/content/site-content";
 import { absoluteUrl, siteUrl } from "@/lib/site-url";
@@ -83,13 +86,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body
         className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
       >
-        <SkipLink />
+        <Script id="theme-script" strategy="beforeInteractive">
+          {themeScript}
+        </Script>
         <ThemeProvider>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
         </ThemeProvider>

@@ -78,13 +78,28 @@ export type ScrollSource = {
   type: "video/mp4" | "video/webm";
 };
 
+export type ScrollSceneSequence = {
+  manifest: string;
+  framesDir: string;
+};
+
+export type ScrollSceneStage = {
+  label: string;
+  start: number;
+  end: number;
+  copy: string;
+};
+
 export type ScrollScene = {
   label: string;
   title: string;
   caption: string;
   poster: string;
+  posterEnd?: string;
   posterAlt: string;
   sources: ScrollSource[];
+  sequence?: ScrollSceneSequence;
+  stages?: ScrollSceneStage[];
   duration: number;
   pinRange: number;
   mobileBehavior: "poster" | "inline-video";

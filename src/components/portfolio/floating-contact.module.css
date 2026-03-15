@@ -12,6 +12,15 @@
   background: rgba(245, 241, 235, 0.88);
   backdrop-filter: blur(18px);
   box-shadow: 0 24px 54px rgba(15, 18, 20, 0.16);
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base);
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
 }
 
 .core {

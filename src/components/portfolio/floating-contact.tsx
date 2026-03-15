@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import type { ContactSection, SiteMeta } from "@/content/types";
 
@@ -19,8 +22,60 @@ export function FloatingContact({
   portraitAlt,
   portraitSrc,
 }: FloatingContactProps) {
+  const [hiddenForHero, setHiddenForHero] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const mediaQuery = window.matchMedia("(max-width: 900px)");
+    const hero = document.querySelector("[data-dossier-hero]");
+
+    if (!hero) {
+      return;
+    }
+
+    let observer: IntersectionObserver | null = null;
+
+    const updateMode = () => {
+      if (mediaQuery.matches) {
+        observer?.disconnect();
+        observer = null;
+        setHiddenForHero(false);
+        return;
+      }
+
+      observer?.disconnect();
+      observer = new IntersectionObserver(
+        (entries) => {
+          const [entry] = entries;
+          setHiddenForHero(Boolean(entry?.isIntersecting));
+        },
+        {
+          threshold: 0.01,
+        },
+      );
+
+      observer.observe(hero);
+    };
+
+    updateMode();
+    mediaQuery.addEventListener("change", updateMode);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateMode);
+      observer?.disconnect();
+    };
+  }, []);
+
   return (
-    <aside className={styles.panel} aria-label="Floating contact panel" data-floating-contact>
+    <aside
+      className={[styles.panel, hiddenForHero ? styles.hidden : ""].filter(Boolean).join(" ")}
+      aria-label="Floating contact panel"
+      data-floating-contact
+      data-floating-contact-hidden={hiddenForHero ? "true" : "false"}
+    >
       <div className={styles.core}>
         <div className={styles.avatarWrap}>
           <Image
