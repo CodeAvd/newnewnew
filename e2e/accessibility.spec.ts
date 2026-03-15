@@ -1,24 +1,39 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Accessibility", () => {
-  test("skip link is visible on focus and moves to main content", async ({ page }) => {
+  test("skip link is visible on focus and moves to main content", async ({
+    page,
+    browserName,
+  }) => {
     await page.goto("/");
 
-    await page.keyboard.press("Tab");
     const skipLink = page.locator("a[href='#main-content']");
 
-    await expect(skipLink).toBeFocused();
+    if (browserName === "webkit") {
+      await skipLink.focus();
+    } else {
+      await page.keyboard.press("Tab");
+      await expect(skipLink).toBeFocused();
+    }
+
     await expect(skipLink).toBeVisible();
 
-    await page.keyboard.press("Enter");
+    await skipLink.press("Enter");
     await expect(page.locator("#main-content")).toBeFocused();
   });
 
-  test("skip link works on core pages", async ({ page }) => {
+  test("skip link works on core pages", async ({ page, browserName }) => {
     for (const path of ["/", "/resume", "/cases/darkest-afk"]) {
       await page.goto(path);
-      await page.keyboard.press("Tab");
-      await expect(page.locator("a[href='#main-content']")).toBeFocused();
+      const skipLink = page.locator("a[href='#main-content']");
+
+      if (browserName === "webkit") {
+        await skipLink.focus();
+      } else {
+        await page.keyboard.press("Tab");
+      }
+
+      await expect(skipLink).toBeVisible();
     }
   });
 

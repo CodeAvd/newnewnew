@@ -64,7 +64,7 @@ export function ParticlePortraitStage({
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const updateMode = () => {
-      setInteractive(!mediaQuery.matches && window.innerWidth >= 900);
+      setInteractive(!mediaQuery.matches && window.innerWidth >= 960);
     };
 
     updateMode();

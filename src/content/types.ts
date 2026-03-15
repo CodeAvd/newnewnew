@@ -35,6 +35,12 @@ export type SignalPill = {
   label: string;
 };
 
+export type ProofSignal = {
+  value: string;
+  label: string;
+  context: string;
+};
+
 export type TrustMetric = {
   value: string;
   label: string;
@@ -51,6 +57,14 @@ export type RoleFitItem = {
   eyebrow: string;
   title: string;
   description: string;
+};
+
+export type CapabilityItem = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  proof: string;
+  href?: string;
 };
 
 export type ContactLink = {
@@ -131,6 +145,16 @@ export type CaseStudySection = {
   items: string[];
 };
 
+export type CaseQuickFact = {
+  label: string;
+  value: string;
+};
+
+export type CaseHeroTreatment = {
+  label: string;
+  note: string;
+};
+
 export type CaseStudy = {
   slug: string;
   number: string;
@@ -142,6 +166,9 @@ export type CaseStudy = {
   previewImage: string;
   tags: string[];
   metrics: ProofMetric[];
+  quickFacts: CaseQuickFact[];
+  mediaAspect: "portrait" | "square" | "landscape";
+  heroTreatment?: CaseHeroTreatment;
   sections: CaseStudySection[];
   artifacts: ArtifactLink[];
 };
@@ -202,16 +229,32 @@ export type HomeContent = {
   hero: {
     eyebrow: string;
     title: string;
+    accessibleTitle: string;
     titleLead: string;
     titleBridge: string;
-    rotatingWords: string[];
+    typewriterWords: string[];
     description: string;
     positioning: string;
     ctas: ActionLink[];
     availability: string;
     note: string;
     proofLine: string;
+    signals: ProofSignal[];
     scene: ScrollScene;
+  };
+  bridge: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    detail: string;
+    cta: ActionLink;
+  };
+  featuredCases: string[];
+  capabilities: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    items: CapabilityItem[];
   };
   trustStrip: {
     eyebrow: string;
@@ -247,6 +290,7 @@ export type HomeContent = {
     intro: string;
     ctas: ActionLink[];
     note: string;
+    meta: ContactLink[];
   };
 };
 

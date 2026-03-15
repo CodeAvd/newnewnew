@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Newsreader, Public_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Manrope, Public_Sans } from "next/font/google";
 
 import { SkipLink } from "@/components/portfolio/skip-link";
+import { SmoothScrollProvider } from "@/components/portfolio/smooth-scroll-provider";
 import { ThemeProvider, themeScript } from "@/components/portfolio/theme-provider";
 import { brandPalette } from "@/content/brand";
 import { siteContent } from "@/content/site-content";
@@ -9,9 +10,10 @@ import { absoluteUrl, siteUrl } from "@/lib/site-url";
 
 import "./globals.css";
 
-const displayFont = Newsreader({
+const displayFont = Manrope({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "700", "800"],
 });
 
 const bodyFont = Public_Sans({
@@ -88,7 +90,9 @@ export default function RootLayout({
         className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
       >
         <SkipLink />
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

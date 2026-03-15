@@ -1,0 +1,94 @@
+.cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.6rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+  transition:
+    transform var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.large {
+  min-height: 4.5rem;
+  padding: 0 2rem;
+}
+
+.border,
+.ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.border {
+  border: 1px solid currentColor;
+  opacity: 0.5;
+}
+
+.ripple {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.18), transparent 60%);
+  transform: scale(0.75);
+  opacity: 0;
+  transition:
+    transform var(--transition-slow),
+    opacity var(--transition-base),
+    background var(--transition-base);
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.primary {
+  color: var(--text-inverse);
+  background: linear-gradient(135deg, var(--accent-metallic), var(--accent-metallic-strong));
+  box-shadow: 0 24px 56px rgba(148, 120, 66, 0.22);
+}
+
+.primary .border {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.secondary {
+  color: var(--text-primary);
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-sm);
+}
+
+.secondary .ripple {
+  background: radial-gradient(circle at center, rgba(148, 120, 66, 0.18), transparent 60%);
+}
+
+.cta:hover,
+.cta:focus-visible {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.cta:hover .ripple,
+.cta:focus-visible .ripple {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--accent-metallic);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .cta {
+    width: 100%;
+  }
+}

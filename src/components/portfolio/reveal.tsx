@@ -1,7 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { PropsWithChildren } from "react";
+import { useEffect, useRef } from "react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export type RevealVariant =
   | "fade-up"
@@ -22,136 +26,44 @@ type RevealProps = PropsWithChildren<{
   staggerChildren?: number;
 }>;
 
-const easeOutExpo = [0.16, 1, 0.3, 1] as const;
-const easeOutQuint = [0.22, 1, 0.36, 1] as const;
+function prefersReducedMotion() {
+  if (typeof window === "undefined") {
+    return true;
+  }
 
-function getVariants(
-  variant: RevealVariant,
-  distance: number,
-  duration: number,
-  staggerChildren: number
-): Variants {
-  const baseTransition = {
-    duration,
-    ease: easeOutQuint,
-  };
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
+function getAnimationConfig(variant: RevealVariant, distance: number) {
   switch (variant) {
     case "fade":
-      return {
-        hidden: { opacity: 0 },
-        visible: {
-          opacity: 1,
-          transition: baseTransition,
-        },
-      };
-
+      return { from: { opacity: 0 }, to: { opacity: 1 } };
     case "scale-in":
-      return {
-        hidden: { opacity: 0, scale: 0.92 },
-        visible: {
-          opacity: 1,
-          scale: 1,
-          transition: {
-            duration,
-            ease: easeOutExpo,
-          },
-        },
-      };
-
+      return { from: { opacity: 0, scale: 0.94 }, to: { opacity: 1, scale: 1 } };
     case "slide-left":
-      return {
-        hidden: { opacity: 0, x: distance },
-        visible: {
-          opacity: 1,
-          x: 0,
-          transition: baseTransition,
-        },
-      };
-
+      return { from: { opacity: 0, x: distance }, to: { opacity: 1, x: 0 } };
     case "slide-right":
-      return {
-        hidden: { opacity: 0, x: -distance },
-        visible: {
-          opacity: 1,
-          x: 0,
-          transition: baseTransition,
-        },
-      };
-
+      return { from: { opacity: 0, x: -distance }, to: { opacity: 1, x: 0 } };
     case "blur-to-crisp":
       return {
-        hidden: {
-          opacity: 0,
-          filter: "blur(12px)",
-          y: distance * 0.4,
-        },
-        visible: {
-          opacity: 1,
-          filter: "blur(0px)",
-          y: 0,
-          transition: {
-            duration: duration * 1.2,
-            ease: easeOutExpo,
-          },
-        },
+        from: { opacity: 0, y: distance * 0.4, filter: "blur(14px)" },
+        to: { opacity: 1, y: 0, filter: "blur(0px)" },
       };
-
-    case "stagger":
-      return {
-        hidden: { opacity: 0 },
-        visible: {
-          opacity: 1,
-          transition: {
-            staggerChildren,
-            delayChildren: 0.1,
-          },
-        },
-      };
-
     case "fade-up":
+    case "stagger":
     default:
-      return {
-        hidden: { opacity: 0, y: distance },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: baseTransition,
-        },
-      };
+      return { from: { opacity: 0, y: distance }, to: { opacity: 1, y: 0 } };
   }
 }
 
-// Stagger item for use inside stagger containers
 export function RevealItem({
   children,
   className,
-  distance = 24,
-  duration = 0.7,
 }: {
   children: React.ReactNode;
   className?: string;
-  distance?: number;
-  duration?: number;
 }) {
-  return (
-    <motion.div
-      className={className}
-      variants={{
-        hidden: { opacity: 0, y: distance },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration,
-            ease: easeOutQuint,
-          },
-        },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 export function Reveal({
@@ -164,29 +76,45 @@ export function Reveal({
   variant = "fade-up",
   staggerChildren = 0.08,
 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
 
-  if (reduceMotion) {
-    return (
-      <div className={className} id={id}>
-        {children}
-      </div>
-    );
-  }
+  useEffect(() => {
+    const node = rootRef.current;
 
-  const variants = getVariants(variant, distance, duration, staggerChildren);
+    if (!node || prefersReducedMotion()) {
+      return;
+    }
+
+    const { from, to } = getAnimationConfig(variant, distance);
+    const targets =
+      variant === "stagger" ? Array.from(node.children) : [node];
+
+    gsap.set(targets, from);
+
+    const tween = gsap.to(targets, {
+      ...to,
+      clearProps: "transform,opacity,filter",
+      delay,
+      duration,
+      ease: variant === "blur-to-crisp" ? "expo.out" : "power3.out",
+      stagger: variant === "stagger" ? staggerChildren : 0,
+      scrollTrigger: {
+        trigger: node,
+        start: "top 82%",
+        once: true,
+      },
+    });
+
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+      gsap.set(targets, { clearProps: "all" });
+    };
+  }, [delay, distance, duration, staggerChildren, variant]);
 
   return (
-    <motion.div
-      className={className}
-      id={id}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={variants}
-      transition={{ delay }}
-    >
+    <div ref={rootRef} className={className} id={id}>
       {children}
-    </motion.div>
+    </div>
   );
 }

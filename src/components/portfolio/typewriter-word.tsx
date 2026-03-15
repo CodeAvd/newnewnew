@@ -12,6 +12,17 @@ type TypewriterWordProps = {
 export function TypewriterWord({ words, className }: TypewriterWordProps) {
   const safeWords = useMemo(() => (words.length > 0 ? words : ["clarity"]), [words]);
   const [displayedWord, setDisplayedWord] = useState(safeWords[0]);
+  const [reduceMotion, setReduceMotion] = useState(true);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(mediaQuery.matches);
+
+    sync();
+    mediaQuery.addEventListener("change", sync);
+
+    return () => mediaQuery.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const syncId = window.setTimeout(() => {
@@ -24,6 +35,10 @@ export function TypewriterWord({ words, className }: TypewriterWordProps) {
   }, [safeWords]);
 
   useEffect(() => {
+    if (reduceMotion) {
+      return;
+    }
+
     if (safeWords.length === 1) {
       return;
     }
@@ -73,10 +88,16 @@ export function TypewriterWord({ words, className }: TypewriterWordProps) {
       cancelled = true;
       window.clearTimeout(timeoutId);
     };
-  }, [safeWords]);
+  }, [reduceMotion, safeWords]);
 
   return (
-    <span className={`${styles.word} ${className ?? ""}`.trim()}>
+    <span
+      className={`${styles.word} ${className ?? ""}`.trim()}
+      style={{
+        ["--typewriter-width" as string]: `${Math.max(...safeWords.map((word) => word.length))}ch`,
+      }}
+      aria-hidden="true"
+    >
       <span>{displayedWord}</span>
       <span className={styles.cursor} aria-hidden="true" />
     </span>

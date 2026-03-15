@@ -1,12 +1,11 @@
 .word {
   display: inline-flex;
   align-items: baseline;
-  min-width: 5.6ch;
-  color: #fff6ec;
-  font-family: var(--font-display), serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.03em;
+  min-width: var(--typewriter-width, 5.6ch);
+  color: var(--accent-metallic);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.05em;
 }
 
 .cursor {
@@ -14,7 +13,7 @@
   width: 0.12em;
   height: 0.86em;
   margin-left: 0.08em;
-  background: #fc1234;
+  background: currentColor;
   border-radius: 999px;
   animation: blink 0.7s step-end infinite;
 }
@@ -30,3 +29,9 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+    opacity: 0;
+  }
+}

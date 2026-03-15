@@ -1,0 +1,28 @@
+.section {
+  position: relative;
+  margin-top: var(--cb-section-gap);
+  padding: var(--cb-section-padding) 0;
+  border-radius: var(--cb-border-radius-lg) var(--cb-border-radius-lg) 0 0;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(206, 164, 84, 0.16), transparent 28%),
+    radial-gradient(circle at 84% 18%, rgba(119, 74, 65, 0.16), transparent 24%),
+    linear-gradient(180deg, #101316 0%, #090b0d 100%);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-stage);
+}
+
+.inner {
+  width: var(--page-width);
+  margin: 0 auto;
+}
+
+@media print {
+  .section {
+    margin-top: 2rem;
+    padding: 2rem 0;
+    border-radius: 0;
+    background: white;
+    color: var(--ink);
+    box-shadow: none;
+  }
+}

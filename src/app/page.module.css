@@ -1,79 +1,82 @@
 .page {
   width: var(--page-width);
   margin: 0 auto;
-  padding: 1.25rem 0 3rem;
+  padding: 1.25rem 0 4rem;
 }
 
 .topbar {
   position: sticky;
   top: 1rem;
   z-index: 30;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  background: rgba(5, 5, 7, 0.78);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.28);
+  padding: 1rem 0;
+  backdrop-filter: blur(14px);
 }
 
-.brand {
-  display: grid;
-  gap: 0.2rem;
+.brand,
+.navLink,
+.inlineLink,
+.metaItem,
+.contactItem {
+  position: relative;
+  transition: color var(--transition-base);
+}
+
+.brandName,
+.heroTitle,
+.sectionTitle,
+.caseTitle,
+.capabilityTitle,
+.contactPanelTitle {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.06em;
 }
 
 .brandName {
-  font-family: var(--font-display), serif;
-  font-size: 1.3rem;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  color: #fff6ec;
-}
-
-.brandRole {
-  max-width: 34rem;
-  color: rgba(255, 246, 236, 0.58);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.67rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 1.2rem;
+  font-weight: 800;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.4rem;
   flex-wrap: wrap;
 }
 
 .navLink,
+.eyebrow,
+.signalLabel,
+.signalContext,
+.caseQuickFact span,
+.caseMetric small,
+.metaItem span,
+.contactItem span {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.navLink,
 .inlineLink,
-.caseLink,
-.contactItem,
-.systemItem a {
-  position: relative;
-  transition: color var(--transition-base);
+.metaItem,
+.contactItem {
+  color: var(--text-muted);
 }
 
 .navLink {
   display: inline-flex;
   align-items: center;
   min-height: 2.4rem;
-  padding: 0 0.2rem;
-  color: rgba(255, 246, 236, 0.56);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  padding: 0 0.1rem;
 }
 
 .navLink::after,
-.inlineLink::after,
-.caseLink::after,
-.systemItem a::after {
+.inlineLink::after {
   content: "";
   position: absolute;
   left: 0;
@@ -88,723 +91,528 @@
 
 .navLink:hover,
 .inlineLink:hover,
-.caseLink:hover,
-.systemItem a:hover,
+.metaItem:hover,
 .contactItem:hover {
   color: var(--text-primary);
 }
 
-.topbar .navLink:hover {
-  color: #fff6ec;
-}
-
 .navLink:hover::after,
-.inlineLink:hover::after,
-.caseLink:hover::after,
-.systemItem a:hover::after {
+.inlineLink:hover::after {
   transform: scaleX(1);
 }
 
 .hero,
-.flagshipGrid,
-.trustGrid,
+.bridgeSection,
 .contactGrid {
   display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: 2rem;
 }
 
 .hero {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
-  margin-top: 1.1rem;
-  padding: clamp(1.4rem, 2vw, 1.65rem);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: calc(var(--radius-xl) + 0.35rem);
-  background:
-    radial-gradient(circle at 20% 0%, rgba(252, 18, 52, 0.14), transparent 22%),
-    radial-gradient(circle at 88% 16%, rgba(179, 138, 82, 0.16), transparent 26%),
-    linear-gradient(180deg, #080809 0%, #040405 100%);
-  box-shadow: 0 44px 120px rgba(0, 0, 0, 0.32);
-  overflow: hidden;
+  padding-top: var(--cb-hero-top);
+  padding-bottom: 5rem;
 }
 
 .heroCopy {
   display: grid;
-  align-content: start;
-  gap: 1rem;
-  padding: clamp(1rem, 2vw, 1.35rem);
-  color: #fff6ec;
+  gap: 1.2rem;
 }
 
-.eyebrow,
-.cardEyebrow,
-.snapshotEyebrow,
-.caseNumber,
-.caseEyebrow,
-.metricLabel,
-.systemHeader p,
-.fitItem p {
-  color: var(--text-disabled);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.eyebrow {
+  color: var(--text-muted);
+}
+
+.inverseEyebrow {
+  color: rgba(239, 235, 229, 0.58);
 }
 
 .positioning {
-  max-width: 34rem;
-  color: rgba(255, 246, 236, 0.68);
-  font-size: 0.98rem;
+  max-width: 28rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
   line-height: 1.6;
 }
 
 .heroTitle,
 .sectionTitle {
-  font-family: var(--font-display), serif;
-  letter-spacing: -0.055em;
+  line-height: 0.96;
+  text-wrap: balance;
 }
 
 .heroTitle {
   display: grid;
-  gap: 0.15rem;
-  max-width: 12ch;
-  font-size: clamp(3.9rem, 8vw, 7.4rem);
-  line-height: 0.88;
-  color: #fff6ec;
-  text-wrap: balance;
+  gap: 0.12em;
+  max-width: 11ch;
+  font-size: var(--cb-h1-size);
+  font-weight: 800;
 }
 
 .heroTitleLine {
   display: block;
 }
 
-.heroRotatingWord {
-  min-width: 6.2ch;
+.heroTypewriter {
+  vertical-align: baseline;
 }
 
 .heroDescription,
 .sectionIntro,
-.cardSummary,
-.cardOutcome,
-.metricNote,
-.snapshotIntro,
-.snapshotNote,
-.panelIntro,
-.contactNote {
+.bridgeDetail,
+.contactNote,
+.capabilityDescription,
+.capabilityProof,
+.contactPanelIntro,
+.signalContext {
   color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.62;
 }
 
 .heroDescription {
-  max-width: 34rem;
-  font-size: 1.08rem;
-  color: rgba(255, 246, 236, 0.76);
-}
-
-.proofLine {
   max-width: 36rem;
-  padding: 0.9rem 1rem;
-  border-left: 2px solid #fc1234;
-  background: linear-gradient(90deg, rgba(252, 18, 52, 0.12), transparent 80%);
-  color: rgba(255, 246, 236, 0.86);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  line-height: 1.55;
-  text-transform: uppercase;
+  font-size: var(--cb-body-size);
 }
 
-.heroActions,
-.flagshipActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
+.heroSignals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.primaryAction,
-.secondaryAction {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.2rem;
-  padding: 0 1.4rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  transition:
-    transform var(--transition-base),
-    box-shadow var(--transition-base),
-    border-color var(--transition-base),
-    background var(--transition-base);
+.signalCard {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1.05rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--cb-border-radius);
+  background: var(--bg-glass);
+  box-shadow: var(--shadow-sm);
 }
 
-.primaryAction {
-  background: var(--text-primary);
-  color: var(--text-inverse);
-  box-shadow: var(--shadow-md);
+.signalValue {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
 }
 
-.secondaryAction {
-  border-color: var(--border-default);
-  background: var(--bg-surface);
+.signalLabel {
   color: var(--text-primary);
 }
 
-.primaryAction:hover,
-.secondaryAction:hover {
-  transform: translateY(-2px);
+.signalContext {
+  font-size: 0.92rem;
 }
 
-.primaryAction:hover {
-  box-shadow: var(--shadow-lg);
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
 }
 
-.secondaryAction:hover {
-  border-color: var(--border-strong);
-}
-
-.heroNotes {
+.heroMeta {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  max-width: 35rem;
 }
 
-.heroNotes p {
-  color: rgba(255, 246, 236, 0.6);
-  line-height: 1.6;
+.heroMeta p {
+  color: var(--text-secondary);
+  line-height: 1.5;
 }
 
-.heroVisual {
-  min-width: 0;
-  height: 100%;
-}
-
+.heroVisual,
 .heroStage {
   min-width: 0;
 }
 
-.heroSignalRail {
+.bridgeSection {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  padding-bottom: 2rem;
+}
+
+.bridgeHeader,
+.sectionHeader,
+.caseStageHeader,
+.contactHero {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.8rem;
-  margin-top: 0.3rem;
+  gap: 0.85rem;
 }
 
-.heroSignalCard {
+.bridgeCopy,
+.sectionCopy,
+.contactCopy {
   display: grid;
-  gap: 0.35rem;
-  padding: 0.85rem 0.95rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
+  gap: 0.75rem;
+  max-width: 48rem;
 }
 
-.heroSignalValue {
-  color: #fff6ec;
-  font-family: var(--font-display), serif;
-  font-size: 1.55rem;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-}
-
-.heroSignalLabel {
-  color: rgba(255, 246, 236, 0.56);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.63rem;
-  letter-spacing: 0.09em;
-  line-height: 1.45;
-  text-transform: uppercase;
-}
-
-.sectionHeader {
+.bridgeRail {
   display: grid;
-  gap: 0.7rem;
-  margin-bottom: 1.5rem;
-}
-
-.sectionCopy {
-  display: grid;
-  gap: 0.45rem;
-  max-width: 44rem;
-}
-
-.sectionTitle {
-  font-size: clamp(2.2rem, 4vw, 3.6rem);
-  line-height: 0.94;
-}
-
-.trustSection,
-.flagshipSection,
-.caseSection,
-.dossierSection,
-.contactSection {
-  padding-top: var(--section-gap);
-}
-
-.trustGrid {
-  grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
-  align-items: start;
-}
-
-.metricsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: end;
   gap: 1rem;
 }
 
-.metricCard,
-.snapshotCard,
-.flagshipCard,
-.caseCard,
-.dossierCard,
-.contactLead,
-.contactPanel {
+.bridgeObject {
+  position: relative;
+  width: clamp(12rem, 18vw, 16rem);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.8), transparent 52%);
+}
+
+.bridgeHalo,
+.bridgeDisc {
+  position: absolute;
+  border-radius: inherit;
+}
+
+.bridgeHalo {
+  inset: 0;
+  border: 1px solid rgba(19, 22, 24, 0.12);
+}
+
+.bridgeDisc {
+  inset: 18%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(215, 190, 139, 0.9), transparent 26%),
+    linear-gradient(135deg, rgba(18, 20, 22, 0.85), rgba(18, 20, 22, 0.18));
+  box-shadow: 0 32px 60px rgba(15, 18, 20, 0.12);
+}
+
+.caseStage {
+  padding-bottom: calc(var(--cb-section-padding) + 1rem);
+}
+
+.caseStageInner {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.inverseTitle,
+.caseTitle,
+.contactPanelTitle {
+  color: var(--text-inverse);
+}
+
+.sectionTitle {
+  font-size: var(--cb-h2-size);
+  font-weight: 800;
+}
+
+.inverseIntro,
+.caseOutcome,
+.contactPanelIntro {
+  color: rgba(239, 235, 229, 0.74);
+}
+
+.caseGrid,
+.capabilityGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.caseCard {
+  align-self: start;
+}
+
+.caseCardOffset {
+  margin-top: 5rem;
+}
+
+.caseMediaShell,
+.caseMediaFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--cb-border-radius);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.aspectPortrait .caseMediaShell {
+  aspect-ratio: 4 / 5;
+}
+
+.aspectSquare .caseMediaShell {
+  aspect-ratio: 1 / 1;
+}
+
+.aspectLandscape .caseMediaShell {
+  aspect-ratio: 16 / 10;
+}
+
+.caseImage {
+  object-fit: cover;
+}
+
+.caseBody {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.caseTitle {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+}
+
+.caseOutcome {
+  max-width: 34rem;
+  line-height: 1.55;
+}
+
+.caseQuickFacts,
+.caseMetricRow,
+.contactMeta,
+.contactList {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.caseQuickFacts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.caseQuickFact,
+.caseMetric,
+.metaItem,
+.contactItem,
+.capabilityCard {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-xl);
+  border-radius: var(--cb-border-radius);
+}
+
+.caseQuickFact,
+.caseMetric,
+.metaItem,
+.contactItem {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.caseQuickFact strong,
+.metaItem strong,
+.contactItem strong {
+  color: var(--text-inverse);
+  line-height: 1.45;
+}
+
+.caseMetric span {
+  color: var(--text-inverse);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.capabilitiesSection {
+  padding-top: var(--cb-section-padding);
+}
+
+.capabilityCard {
   background: var(--bg-surface);
   box-shadow: var(--shadow-card);
 }
 
-.metricCard {
-  padding: 1.25rem;
+.capabilityTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.metricValue {
-  font-family: var(--font-display), serif;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 0.92;
-  letter-spacing: -0.05em;
+.capabilityProof {
+  color: var(--text-primary);
 }
 
-.metricLabel {
-  margin-top: 0.8rem;
-}
-
-.metricNote {
-  margin-top: 0.65rem;
-  font-size: 0.95rem;
-}
-
-.snapshotCard {
-  padding: 1.4rem;
-}
-
-.snapshotTitle,
-.cardTitle,
-.panelTitle {
-  font-family: var(--font-display), serif;
-  font-size: 1.8rem;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-}
-
-.snapshotTitle {
-  margin-top: 0.6rem;
-}
-
-.snapshotIntro,
-.snapshotNote {
-  margin-top: 0.9rem;
-}
-
-.snapshotList {
-  display: grid;
-  gap: 0.85rem;
-  margin-top: 1.2rem;
-}
-
-.snapshotRow {
-  display: grid;
-  gap: 0.35rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.snapshotRow dt {
-  color: var(--text-disabled);
+.inlineLink {
   font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.snapshotRow dd {
-  margin: 0;
-  color: var(--text-primary);
-  line-height: 1.55;
-}
-
-.flagshipGrid {
-  grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.82fr);
-  align-items: start;
-}
-
-.flagshipSequence {
-  min-width: 0;
-}
-
-.flagshipBody {
-  position: relative;
-}
-
-.flagshipCard {
-  position: sticky;
-  top: 7rem;
-  display: grid;
-  gap: 1rem;
-  padding: 1.45rem;
-}
-
-.cardTitle {
-  margin-top: -0.15rem;
-}
-
-.cardSummary,
-.cardOutcome {
-  font-size: 1rem;
-}
-
-.bulletList {
-  display: grid;
-  gap: 0.7rem;
-  padding-left: 1.1rem;
-  color: var(--text-primary);
-  line-height: 1.58;
-}
-
-.tagRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-  padding: 0 0.75rem;
-  border: 1px solid var(--border-default);
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  color: var(--text-secondary);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.actionNotes {
-  display: grid;
-  gap: 0.4rem;
-}
-
-.actionNotes p {
-  color: var(--text-secondary);
-  font-size: 0.93rem;
-  line-height: 1.55;
-}
-
-.caseGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.caseCard {
-  display: grid;
-  gap: 0.95rem;
-  padding: 1.35rem;
-}
-
-.caseMeta,
-.caseMetricRow,
-.systemHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem;
-}
-
-.caseNumber {
-  color: var(--accent-brass);
-}
-
-.caseTitle {
-  font-family: var(--font-display), serif;
-  font-size: 1.55rem;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.caseSummary {
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
-.caseMetricRow {
-  flex-wrap: wrap;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.caseMetric {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.caseMetric span {
-  font-family: var(--font-display), serif;
-  font-size: 1.3rem;
-  line-height: 0.95;
-}
-
-.caseMetric small {
-  color: var(--text-disabled);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.caseLink,
-.inlineLink,
-.systemItem a {
-  color: var(--accent-secondary);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.dossierGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.dossierCard {
-  display: grid;
-  gap: 1rem;
-  padding: 1.35rem;
-}
-
-.highlightStack,
-.fitStack,
-.systemStack,
-.contactList {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.highlightItem,
-.fitItem,
-.systemItem {
-  display: grid;
-  gap: 0.45rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.highlightItem h3,
-.fitItem h4,
-.systemItem h4 {
-  font-family: var(--font-display), serif;
-  font-size: 1.2rem;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.highlightItem p,
-.fitItem span,
-.systemItem span,
-.systemItem a {
-  color: var(--text-secondary);
-  line-height: 1.58;
-}
-
-.highlightItem strong {
-  color: var(--text-primary);
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
-.panelTitle,
-.panelIntro {
-  margin-top: 0.25rem;
-}
-
-.systemHeader span {
-  color: var(--text-disabled);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.contactStage {
+  margin-top: var(--cb-section-gap);
 }
 
 .contactGrid {
-  grid-template-columns: minmax(18rem, 0.7fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: start;
 }
 
-.contactLead,
+.contactActionsPanel,
 .contactPanel {
-  padding: 1.4rem;
-}
-
-.contactLead {
   display: grid;
   gap: 1rem;
 }
 
-.contactPanel {
-  display: grid;
-  gap: 0.9rem;
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
+.contactMeta {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metaItem,
 .contactItem {
-  display: grid;
-  gap: 0.2rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border-subtle);
+  color: rgba(239, 235, 229, 0.76);
 }
 
-.contactItem span {
-  color: var(--text-disabled);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.contactPanelTitle {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 700;
 }
 
-.contactItem strong {
-  font-weight: 500;
-  line-height: 1.55;
+.contactList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .footer {
-  padding: 2rem 0 0.5rem;
+  padding-top: 2rem;
+  padding-right: min(22rem, 24vw);
 }
 
 .footer p {
-  max-width: 42rem;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
-.navLink:focus-visible,
-.primaryAction:focus-visible,
-.secondaryAction:focus-visible,
-.caseLink:focus-visible,
-.inlineLink:focus-visible,
-.contactItem:focus-visible,
-.systemItem a:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 3px;
-  border-radius: var(--radius-sm);
-}
-
-.topbar :global([role="radiogroup"]) {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.topbar :global([role="radio"]) {
-  color: rgba(255, 246, 236, 0.62);
-}
-
-.heroActions .primaryAction {
-  background: #fff6ec;
-  color: #060608;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
-}
-
-.heroActions .secondaryAction {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff6ec;
-}
-
-.heroActions .secondaryAction:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
 @media (max-width: 1100px) {
   .hero,
-  .flagshipGrid,
-  .trustGrid,
-  .contactGrid,
-  .dossierGrid {
+  .bridgeSection,
+  .contactGrid {
     grid-template-columns: 1fr;
   }
 
-  .caseGrid {
+  .bridgeRail {
+    justify-items: start;
+  }
+
+  .contactMeta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .flagshipCard {
-    position: relative;
-    top: auto;
-  }
-
-  .hero {
-    min-height: auto;
   }
 }
 
-@media (max-width: 820px) {
-  .topbar {
-    grid-template-columns: 1fr;
-    justify-items: start;
-    border-radius: 1.4rem;
+@media (max-width: 900px) {
+  .page {
+    padding-bottom: 3rem;
   }
 
-  .nav {
-    width: 100%;
-    justify-content: flex-start;
+  .hero {
+    padding-top: clamp(7rem, 18vw, 10rem);
   }
 
-  .metricsGrid,
-  .caseGrid {
+  .heroSignals,
+  .caseGrid,
+  .capabilityGrid,
+  .contactList,
+  .contactMeta,
+  .caseQuickFacts {
     grid-template-columns: 1fr;
   }
 
-  .heroSignalRail {
-    grid-template-columns: 1fr;
+  .caseCardOffset {
+    margin-top: 0;
+  }
+
+  .footer {
+    padding-right: 0;
   }
 }
 
 @media (max-width: 640px) {
-  .page {
-    padding-top: 1rem;
+  .topbar {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .nav {
+    gap: 0.9rem;
+  }
+
+  .hero {
+    gap: 1.35rem;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+
+  .heroCopy {
+    gap: 0.9rem;
   }
 
   .heroTitle {
-    font-size: clamp(3rem, 13vw, 4.6rem);
+    font-size: clamp(2.7rem, 15vw, 4rem);
   }
 
   .heroDescription {
     font-size: 1rem;
   }
 
-  .hero {
-    padding: 0.9rem;
+  .heroSignals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    order: 5;
   }
 
-  .heroCopy {
-    padding: 0.7rem 0.5rem 0;
+  .signalCard {
+    gap: 0.35rem;
+    padding: 0.75rem 0.55rem;
   }
 
-  .brandRole {
+  .signalValue {
+    font-size: 1.35rem;
+  }
+
+  .signalLabel {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .signalContext {
     display: none;
   }
 
-  .heroActions,
-  .flagshipActions {
-    display: grid;
+  .heroActions {
+    order: 4;
   }
 
-  .primaryAction,
-  .secondaryAction {
+  .heroMeta {
+    order: 6;
+  }
+
+  .bridgeObject {
+    width: 10rem;
+  }
+}
+
+@media print {
+  .page {
     width: 100%;
+    padding: 0;
+  }
+
+  .topbar {
+    position: static;
+    padding: 0 0 1rem;
+    border-bottom: 1px solid #d7d1c7;
+  }
+
+  .nav,
+  .heroActions,
+  .contactActions {
+    display: none;
+  }
+
+  .hero,
+  .bridgeSection,
+  .contactGrid {
+    grid-template-columns: 1fr;
   }
 }

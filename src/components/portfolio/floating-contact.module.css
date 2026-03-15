@@ -1,0 +1,85 @@
+.panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 45;
+  display: grid;
+  gap: 1rem;
+  width: min(20rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--border-default);
+  border-radius: 1.75rem;
+  background: rgba(245, 241, 235, 0.88);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 54px rgba(15, 18, 20, 0.16);
+}
+
+.core {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.avatarWrap {
+  position: relative;
+  width: 4rem;
+  height: 4rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(148, 120, 66, 0.9), rgba(215, 190, 139, 0.5));
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.copy {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.eyebrow {
+  color: var(--text-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.08rem;
+  letter-spacing: -0.03em;
+}
+
+.note {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.actions {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.themeWrap {
+  padding-top: 0.2rem;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    position: static;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+}
+
+@media print {
+  .panel {
+    display: none;
+  }
+}

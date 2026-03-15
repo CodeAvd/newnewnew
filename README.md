@@ -6,7 +6,8 @@ Editorial portfolio rebuild for Grigorii: a hybrid operator / builder profile wi
 
 - Next.js 16 App Router
 - TypeScript
-- `motion` for scroll/load animation
+- GSAP + ScrollTrigger for staged reveals and parallax
+- Lenis for smooth scrolling
 - CSS Modules + global design tokens
 - Local typed content in `src/content/site-content.ts`
 
