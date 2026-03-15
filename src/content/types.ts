@@ -202,6 +202,9 @@ export type HomeContent = {
   hero: {
     eyebrow: string;
     title: string;
+    titleLead: string;
+    titleBridge: string;
+    rotatingWords: string[];
     description: string;
     positioning: string;
     ctas: ActionLink[];

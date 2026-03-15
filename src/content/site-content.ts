@@ -421,7 +421,10 @@ const resumeProjects: ResumeProject[] = [
 const homeContent: HomeContent = {
   hero: {
     eyebrow: "Editorial portfolio / recruiter-ready dossier",
-    title: "Calm systems for noisy support work.",
+    title: "Turning noisy support into clarity.",
+    titleLead: "Turning noisy support",
+    titleBridge: "into",
+    rotatingWords: ["clarity", "evidence", "handoffs", "systems"],
     description:
       "I turn repeated support pain into cleaner workflows, escalation artifacts, and public-safe proof that a recruiter or hiring manager can scan fast.",
     positioning:

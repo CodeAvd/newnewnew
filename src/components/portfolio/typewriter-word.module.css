@@ -1,0 +1,32 @@
+.word {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 5.6ch;
+  color: #fff6ec;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.12em;
+  height: 0.86em;
+  margin-left: 0.08em;
+  background: #fc1234;
+  border-radius: 999px;
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+

@@ -1,0 +1,280 @@
+.stage {
+  position: relative;
+  min-height: clamp(29rem, 56vw, 44rem);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: calc(var(--radius-xl) + 0.35rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 74% 18%, rgba(252, 18, 52, 0.2), transparent 24%),
+    radial-gradient(circle at 16% 82%, rgba(179, 138, 82, 0.16), transparent 28%),
+    linear-gradient(180deg, #060608 0%, #030304 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 40px 120px rgba(0, 0, 0, 0.42);
+  cursor: none;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 2.4rem 2.4rem;
+  opacity: 0.18;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 88%);
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 28%),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 30%);
+  mix-blend-mode: screen;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.trailCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.stageMeta,
+.stageFooter {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.stageMeta {
+  top: 1rem;
+}
+
+.stageFooter {
+  bottom: 1rem;
+  align-items: end;
+}
+
+.stageMeta span {
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.stageMeta span:last-child {
+  text-align: right;
+}
+
+.footerCopy {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 26rem;
+}
+
+.footerTitle {
+  color: #fff6ec;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.footerCaption {
+  color: rgba(255, 246, 236, 0.72);
+  line-height: 1.55;
+}
+
+.mediaFrame {
+  position: absolute;
+  inset: clamp(3.3rem, 5vw, 4.1rem) clamp(1rem, 1.6vw, 1.3rem) clamp(4.6rem, 5vw, 5.2rem);
+  z-index: 3;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: calc(var(--radius-lg) + 0.2rem);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.1), transparent 32%),
+    rgba(8, 8, 10, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -18px 40px rgba(0, 0, 0, 0.22);
+}
+
+.mediaFrame::before,
+.mediaFrame::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.mediaFrame::before {
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: inherit;
+}
+
+.mediaFrame::after {
+  inset: auto 0 0;
+  height: 24%;
+  background: linear-gradient(180deg, transparent, rgba(2, 2, 3, 0.62));
+}
+
+.portraitCanvas,
+.fallbackImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portraitCanvas {
+  z-index: 2;
+}
+
+.fallbackImage {
+  object-fit: cover;
+  z-index: 1;
+  filter: grayscale(0.1) contrast(1.08) saturate(0.85);
+  transition: opacity 280ms ease;
+}
+
+.ready .fallbackImage {
+  opacity: 0;
+}
+
+.mediaGlow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 70% 22%, rgba(252, 18, 52, 0.14), transparent 18%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 35%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.scanTag {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(6, 6, 8, 0.52);
+  color: rgba(255, 246, 236, 0.72);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+
+.scanDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #fc1234;
+  box-shadow: 0 0 12px rgba(252, 18, 52, 0.7);
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-left: -1.4rem;
+  margin-top: -1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.06), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+  transform: translate3d(-100px, -100px, 0) scale(0.86);
+}
+
+.cursor span {
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: #fc1234;
+  box-shadow: 0 0 12px rgba(252, 18, 52, 0.7);
+}
+
+.cursorVisible {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .stage {
+    min-height: clamp(22rem, 82vw, 32rem);
+    cursor: default;
+  }
+
+  .trailCanvas,
+  .cursor {
+    display: none;
+  }
+
+  .mediaFrame {
+    inset: 3.2rem 0.9rem 4.6rem;
+  }
+
+  .stageMeta,
+  .stageFooter {
+    left: 0.9rem;
+    right: 0.9rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .stageMeta {
+    top: 0.85rem;
+  }
+
+  .stageFooter {
+    bottom: 0.85rem;
+  }
+
+  .stageMeta span:last-child {
+    display: none;
+  }
+
+  .footerTitle {
+    font-size: 1.2rem;
+  }
+
+  .footerCaption {
+    font-size: 0.92rem;
+  }
+
+  .scanTag {
+    left: 0.8rem;
+    bottom: 0.8rem;
+  }
+}

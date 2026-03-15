@@ -1,8 +1,10 @@
 import Link from "next/link";
 
+import { ParticlePortraitStage } from "@/components/portfolio/particle-portrait-stage";
 import { Reveal } from "@/components/portfolio/reveal";
 import { ScrollSequence } from "@/components/portfolio/scroll-sequence";
 import { ThemeToggle } from "@/components/portfolio/theme-toggle";
+import { TypewriterWord } from "@/components/portfolio/typewriter-word";
 import { siteContent } from "@/content/site-content";
 import { proofLevelLabel } from "@/lib/content-utils";
 import { getExternalLinkProps, isInternalRouteHref } from "@/lib/url-utils";
@@ -53,7 +55,16 @@ export default function Home() {
           </Reveal>
 
           <Reveal variant="blur-to-crisp" delay={0.16} duration={0.9}>
-            <h1 className={styles.heroTitle}>{home.hero.title}</h1>
+            <h1 className={styles.heroTitle} aria-label={home.hero.title}>
+              <span className={styles.heroTitleLine}>{home.hero.titleLead}</span>
+              <span className={styles.heroTitleLine}>
+                {home.hero.titleBridge}{" "}
+                <TypewriterWord
+                  words={home.hero.rotatingWords}
+                  className={styles.heroRotatingWord}
+                />
+              </span>
+            </h1>
           </Reveal>
 
           <Reveal variant="fade-up" delay={0.25} duration={0.75}>
@@ -97,10 +108,28 @@ export default function Home() {
               <p>{home.hero.note}</p>
             </div>
           </Reveal>
+
+          <Reveal variant="fade-up" delay={0.42} duration={0.75}>
+            <div className={styles.heroSignalRail}>
+              {home.trustStrip.metrics.slice(0, 3).map((metric) => (
+                <article key={metric.label} className={styles.heroSignalCard}>
+                  <span className={styles.heroSignalValue}>{metric.value}</span>
+                  <span className={styles.heroSignalLabel}>{metric.label}</span>
+                </article>
+              ))}
+            </div>
+          </Reveal>
         </div>
 
         <Reveal className={styles.heroVisual} variant="fade-up" delay={0.2} duration={0.9}>
-          <ScrollSequence {...home.hero.scene} className={styles.heroSequence} />
+          <ParticlePortraitStage
+            className={styles.heroStage}
+            imageSrc={home.hero.scene.poster}
+            imageAlt={home.hero.scene.posterAlt}
+            label={home.hero.scene.label}
+            title={home.hero.scene.title}
+            caption={home.hero.scene.caption}
+          />
         </Reveal>
       </section>
 
